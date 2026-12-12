@@ -16,7 +16,7 @@
  */
 import { PostMessageTransport } from "@modelcontextprotocol/ext-apps/app-bridge";
 import type { McpUiHostContext } from "@modelcontextprotocol/ext-apps";
-import { createFakeHost, type FakeHost } from "@ryanhelms/mcp-kit/testing/host";
+import { createFakeHost, type FakeHost } from "@helms-ai/mcp-kit/testing/host";
 import { FIRST_PAGE, TOOLS, boardResult, viewFetch } from "./sample";
 import { VIEW } from "../src/view.config";
 

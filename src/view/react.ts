@@ -1,7 +1,7 @@
 /**
- * `@ryanhelms/mcp-kit/view/react`: React hooks over `connectView`'s stores.
+ * `@helms-ai/mcp-kit/view/react`: React hooks over `connectView`'s stores.
  *
- * Kept apart from `@ryanhelms/mcp-kit/view` so a view without React pays
+ * Kept apart from `@helms-ai/mcp-kit/view` so a view without React pays
  * nothing for them. The view project installs react itself, and the build keeps
  * it external, so the hooks use that one copy. Create the view once, outside
  * React, and hand it to `ViewProvider`: creating it inside a component would
@@ -57,7 +57,7 @@ export function ViewProvider(props: { view: ConnectedView; children?: ReactNode 
 export function useConnectedView(): ConnectedView {
   const view = useContext(ViewContext);
   if (!view)
-    throw new Error("A @ryanhelms/mcp-kit/view/react hook must be used inside <ViewProvider>.");
+    throw new Error("A @helms-ai/mcp-kit/view/react hook must be used inside <ViewProvider>.");
   return view;
 }
 

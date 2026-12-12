@@ -9,11 +9,11 @@
  * - failed: the reason, and a way to try again when there is one.
  *
  * Presentational (a molecule): the page decides which state applies, with
- * viewState() from @ryanhelms/mcp-kit/view.
+ * viewState() from @helms-ai/mcp-kit/view.
  */
 import { Button, EmptyState } from "../../atoms";
-import type { SkeletonShape } from "@ryanhelms/mcp-kit/view";
-import { ViewSkeleton } from "@ryanhelms/mcp-kit/view/react";
+import type { SkeletonShape } from "@helms-ai/mcp-kit/view";
+import { ViewSkeleton } from "@helms-ai/mcp-kit/view/react";
 
 export type ViewStatusState = "loading" | "empty" | "failed";
 

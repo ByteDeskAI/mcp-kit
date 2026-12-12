@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { noAnimationCss } from "@ryanhelms/mcp-kit/apps";
+import { noAnimationCss } from "@helms-ai/mcp-kit/apps";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";

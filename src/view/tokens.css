@@ -1,12 +1,12 @@
 /*
- * @ryanhelms/mcp-kit/view/tokens.css: the design tokens a view needs, in both
+ * @helms-ai/mcp-kit/view/tokens.css: the design tokens a view needs, in both
  * themes. Self-contained: it imports nothing.
  *
  * Light is the default (:root). Dark applies under :root[data-theme="dark"],
  * which connectView sets from the host's theme. Where the MCP Apps spec has a
  * host style variable for a token, the token reads it first and falls back to
  * the kit's own value, so a host's look applies even before applyHostTheme
- * writes the tokens (HOST_STYLE_TOKEN_MAP in @ryanhelms/mcp-kit/apps/contract).
+ * writes the tokens (HOST_STYLE_TOKEN_MAP in @helms-ai/mcp-kit/apps/contract).
  *
  * The neutral palette keeps every text colour at WCAG AAA contrast (7:1 or
  * more) on the surfaces it is drawn on, in both themes, including each status

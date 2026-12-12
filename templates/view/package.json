@@ -2,7 +2,7 @@
   "name": "acme-issue-board-view",
   "version": "1.0.0",
   "private": true,
-  "description": "An MCP App view built on @ryanhelms/mcp-kit/view: one HTML file a kit server serves at its ui:// resource.",
+  "description": "An MCP App view built on @helms-ai/mcp-kit/view: one HTML file a kit server serves at its ui:// resource.",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
-    "@ryanhelms/mcp-kit": "0.1.0",
+    "@helms-ai/mcp-kit": "0.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.4.3"

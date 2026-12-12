@@ -291,6 +291,8 @@ describe("applyBudget limit", () => {
   });
 
   it("clampBudget bounds a request to [1 KB, 64 KB]; budgetOf reads the envelope's symbol", () => {
+    // Keep the symbol shared when the personal and organization packages coexist.
+    expect(BUDGET_LIMIT).toBe(Symbol.for("@ryanhelms/mcp-kit.budgetBytes"));
     expect(clampBudget(undefined)).toBe(BUDGET_BYTES);
     expect(clampBudget(10 * 1024 * 1024)).toBe(MAX_BUDGET_BYTES);
     expect(clampBudget(1)).toBe(1024);

@@ -4,7 +4,7 @@ import { defineView, registerViews, type ViewDefinition } from "../src/apps/inde
 import { ViewAssertionError, callView, readViewResource } from "../src/testing/index.js";
 
 /*
- * @ryanhelms/mcp-kit/testing, the assertions a server's own
+ * @helms-ai/mcp-kit/testing, the assertions a server's own
  * view tests use. Each check is shown passing on a good view and failing, with
  * its own message, on a view broken in exactly that way.
  */

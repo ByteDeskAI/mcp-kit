@@ -1,6 +1,6 @@
 /* Sample data for the dev host page and the page test: what the server's
  * model tool and view_fetch would answer. Not shipped: dev/ is not built. */
-import { CALLING_VIEW_ARG_META_KEY } from "@ryanhelms/mcp-kit/apps/contract";
+import { CALLING_VIEW_ARG_META_KEY } from "@helms-ai/mcp-kit/apps/contract";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { Issue, IssueBoardData } from "../src/contract";
 

@@ -19,7 +19,7 @@ import {
 import { moduleSpecifiers } from "./helpers.js";
 
 /*
- * @ryanhelms/mcp-kit/apps/contract is what a host takes from the kit — types
+ * @helms-ai/mcp-kit/apps/contract is what a host takes from the kit — types
  * and JSON Schema only. A host may keep one zod in the browser or be on a
  * different zod major, so the contract must import nothing at all.
  */

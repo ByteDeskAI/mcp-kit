@@ -57,7 +57,7 @@ export default defineConfig({
   },
   onSuccess: async () => {
     // The tokens stylesheet is CSS, which tsup does not emit for an import it
-    // never sees; it is copied as-is for @ryanhelms/mcp-kit/view/tokens.css.
+    // never sees; it is copied as-is for @helms-ai/mcp-kit/view/tokens.css.
     mkdirSync("dist/view", { recursive: true });
     copyFileSync("src/view/tokens.css", "dist/view/tokens.css");
     // A host takes apps/contract and must get nothing else with it. Code

@@ -9,7 +9,7 @@
 // animates; 1 otherwise.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { findCssAnimation } from "@ryanhelms/mcp-kit/apps";
+import { findCssAnimation } from "@helms-ai/mcp-kit/apps";
 
 const root = join(import.meta.dirname, "..");
 

@@ -1,5 +1,5 @@
 /**
- * @ryanhelms/mcp-kit/config — the configuration loader.
+ * @helms-ai/mcp-kit/config — the configuration loader.
  *
  * The contract: mode detection, the settings manifest, the naming
  * helpers, the bootstrap variables, the Redis last-good record and the error

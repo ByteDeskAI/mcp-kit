@@ -1,5 +1,5 @@
 {
-  "name": "@ryanhelms/mcp-kit",
+  "name": "@helms-ai/mcp-kit",
   "version": "0.1.1",
   "description": "A TypeScript kit for building MCP servers and MCP Apps views: transport, token store, vendor client policy, catalog engine, compaction, learning and views",
   "type": "module",
@@ -7,7 +7,7 @@
   "author": "Ryan Helms <ryan@helms.ai>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ryanhelms/mcp-kit.git"
+    "url": "git+https://github.com/Helms-AI/mcp-kit.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",

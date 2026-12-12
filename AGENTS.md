@@ -1,6 +1,6 @@
 # AGENTS.md — mcp-kit
 
-Contributor notes for people and coding agents working on `@ryanhelms/mcp-kit`.
+Contributor notes for people and coding agents working on `@helms-ai/mcp-kit`.
 
 ## Before you open a pull request
 

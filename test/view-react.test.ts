@@ -16,7 +16,7 @@ import { linkedFakeHost, type FakeHostTool } from "../src/testing/host.js";
 /*
  * The React half: hooks over the view's stores, rendered in
  * jsdom against the fake host. Decision: they live at
- * @ryanhelms/mcp-kit/view/react with react as an optional peer, so a view
+ * @helms-ai/mcp-kit/view/react with react as an optional peer, so a view
  * without React pays nothing for them.
  */
 
@@ -136,7 +136,7 @@ function WriteProbe() {
   );
 }
 
-describe("@ryanhelms/mcp-kit/view/react", () => {
+describe("@helms-ai/mcp-kit/view/react", () => {
   it("useToolResult and useHostContext re-render when the host sends a result", async () => {
     const { host, el } = await mount(createElement(ToolResultProbe));
     const p = el.querySelector("p")!;

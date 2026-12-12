@@ -17,14 +17,14 @@
  */
 import { useState } from "react";
 import { Button, NoticeBar, StatePill } from "../../components/atoms";
-import { failureText, viewState } from "@ryanhelms/mcp-kit/view";
+import { failureText, viewState } from "@helms-ai/mcp-kit/view";
 import {
   ViewProgress,
   ViewSkeleton,
   useConnectedView,
   useProgressivePages,
   useToolResult,
-} from "@ryanhelms/mcp-kit/view/react";
+} from "@helms-ai/mcp-kit/view/react";
 import { ViewStatus } from "../../components/molecules";
 import { RecordTable, type RecordColumn } from "../../components/organisms";
 import { ViewFrame } from "../../components/templates";

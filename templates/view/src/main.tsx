@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
-import { connectView } from "@ryanhelms/mcp-kit/view";
-import { ViewProvider } from "@ryanhelms/mcp-kit/view/react";
-import "@ryanhelms/mcp-kit/view/tokens.css";
+import { connectView } from "@helms-ai/mcp-kit/view";
+import { ViewProvider } from "@helms-ai/mcp-kit/view/react";
+import "@helms-ai/mcp-kit/view/tokens.css";
 import "./styles.css";
 import { IssueBoardPage } from "./pages/IssueBoardPage/IssueBoardPage";
 import { VIEW } from "./view.config";

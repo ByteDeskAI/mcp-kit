@@ -2,7 +2,7 @@
 
 Starting points a new MCP server copies into its own repo (they cannot be
 imported). The package ships this directory, so a server can copy it from
-`node_modules/@ryanhelms/mcp-kit/templates/`.
+`node_modules/@helms-ai/mcp-kit/templates/`.
 
 | Template                  | What it is                                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |

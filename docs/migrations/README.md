@@ -3,7 +3,7 @@
 One file per kit release that a server might have to act on:
 `docs/migrations/<version>.md`. The package ships this directory, so a server
 reads the notes for the versions it is crossing from
-`node_modules/@ryanhelms/mcp-kit/docs/migrations/`. Tools and servers read
+`node_modules/@helms-ai/mcp-kit/docs/migrations/`. Tools and servers read
 them there, for example when a kit upgrade fails a server's CI.
 
 ## When a note is required
@@ -71,7 +71,7 @@ server with no match needs no edit for this change.
   no edit, and a heading starting `## Checked against` records which servers
   the note was tested on.
 - Write the edit so it can be applied without reading the kit's source.
-  Name the subpath (`@ryanhelms/mcp-kit/auth`), the symbol and the new call.
+  Name the subpath (`@helms-ai/mcp-kit/auth`), the symbol and the new call.
 
 ## A server's test failing after an upgrade
 

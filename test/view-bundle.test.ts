@@ -62,21 +62,21 @@ function forbidden(packages: Set<string>): string[] {
 }
 
 describe("browser entries import nothing Node-only, and zod only through ext-apps", () => {
-  it("@ryanhelms/mcp-kit/view imports only ext-apps, which brings the project's zod/v4 and SDK", () => {
+  it("@helms-ai/mcp-kit/view imports only ext-apps, which brings the project's zod/v4 and SDK", () => {
     const { packages } = runtimeImports("src/view/index.ts");
     expect(forbidden(packages)).toEqual([]);
     // Not app-with-deps: that build bundles a second copy of zod and the SDK.
     expect([...packages].sort()).toEqual(["@modelcontextprotocol/ext-apps"]);
   });
 
-  it("@ryanhelms/mcp-kit/view/react adds only react", () => {
+  it("@helms-ai/mcp-kit/view/react adds only react", () => {
     const { packages } = runtimeImports("src/view/react.ts");
     expect(forbidden(packages)).toEqual([]);
     // It imports only types from ./index.js, so react is its one runtime import.
     expect([...packages].sort()).toEqual(["react"]);
   });
 
-  it("@ryanhelms/mcp-kit/testing/host runs in a dev page", () => {
+  it("@helms-ai/mcp-kit/testing/host runs in a dev page", () => {
     const { packages } = runtimeImports("src/testing/host.ts");
     expect(forbidden(packages)).toEqual([]);
   });

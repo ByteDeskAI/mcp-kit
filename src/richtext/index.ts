@@ -1,5 +1,5 @@
 /**
- * `@ryanhelms/mcp-kit/richtext`: the interface a vendor's rich
+ * `@helms-ai/mcp-kit/richtext`: the interface a vendor's rich
  * text codec implements, and the Markdown inline tokenizer servers share.
  *
  * A codec turns the vendor's document format to Markdown for the model and

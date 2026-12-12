@@ -1,6 +1,6 @@
 # Portable connection contracts
 
-`@ryanhelms/mcp-kit/contracts` is an opt-in export. Existing auth,
+`@helms-ai/mcp-kit/contracts` is an opt-in export. Existing auth,
 client, envelope, catalog and tool APIs are unchanged. A server adopts these
 contracts explicitly; upgrading the package alone never enables multiple accounts
 or cross-user caching.
