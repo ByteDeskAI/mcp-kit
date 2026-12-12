@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { moduleSpecifiers } from "./helpers.js";
 
 /*
- * A host takes @ryanhelms/mcp-kit/apps/contract
+ * A host takes @helms-ai/mcp-kit/apps/contract
  * and must get nothing else with it. The source imports nothing
  * (test/contract.test.ts), but that is not enough: tsup splits shared code
  * into chunks, and a split build turns this entry into a re-export of a chunk

@@ -4,7 +4,7 @@
  * still reading pages.
  *
  * The kit draws them from the custom properties in `VIEW_LOADING_TOKENS`,
- * which `@ryanhelms/mcp-kit/view/tokens.css` defines. Every
+ * which `@helms-ai/mcp-kit/view/tokens.css` defines. Every
  * visual decision is in this one module: `ViewSkeleton` and `ViewProgress` in
  * `./react.ts`, and `renderViewSkeleton` and `renderViewProgress` in
  * `./index.ts`, only turn the trees built here into elements. Swapping to

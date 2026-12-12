@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   release-please:
+    if: github.repository == 'Helms-AI/mcp-kit' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -39,12 +40,12 @@ jobs:
         with:
           node-version: 24
           registry-url: https://npm.pkg.github.com
-          scope: "@ryanhelms"
+          scope: "@helms-ai"
       - run: npm ci
       - run: npm test
         env:
           # tsup's declaration build needs about 2 GB (see ci.yml).
           NODE_OPTIONS: --max-old-space-size=4096
-      - run: npm publish
+      - run: npm publish --ignore-scripts
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ github.token }}

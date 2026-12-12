@@ -1,5 +1,5 @@
 /**
- * @ryanhelms/mcp-kit/apps — MCP Apps for any McpServer.
+ * @helms-ai/mcp-kit/apps — MCP Apps for any McpServer.
  *
  * defineView declares a view: a model tool that returns a summary for the
  * model and data for the view, its ui:// resource, and its app-only tools.

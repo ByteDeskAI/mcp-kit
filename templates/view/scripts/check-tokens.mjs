@@ -1,6 +1,6 @@
 // The tokens the kit's host theming adapter writes, and the tokens its
 // loading skeleton and progress bar are drawn with, must be defined by the
-// kit's own stylesheet, @ryanhelms/mcp-kit/view/tokens.css. If a token is
+// kit's own stylesheet, @helms-ai/mcp-kit/view/tokens.css. If a token is
 // renamed, the host's look silently stops reaching that part of the view, or
 // a skeleton falls back to the kit's built-in colours; this check fails
 // instead. It also confirms the stylesheet has a dark theme, under the
@@ -10,10 +10,10 @@
 // never needs Node's types. Exit 0 when both checks pass; 1 otherwise.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { HOST_STYLE_TOKEN_MAP, VIEW_LOADING_TOKENS } from "@ryanhelms/mcp-kit/apps/contract";
+import { HOST_STYLE_TOKEN_MAP, VIEW_LOADING_TOKENS } from "@helms-ai/mcp-kit/apps/contract";
 
 const require = createRequire(import.meta.url);
-const file = require.resolve("@ryanhelms/mcp-kit/view/tokens.css");
+const file = require.resolve("@helms-ai/mcp-kit/view/tokens.css");
 const css = readFileSync(file, "utf8");
 const problems = [];
 const tokens = [

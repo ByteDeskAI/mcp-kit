@@ -15,7 +15,7 @@ import {
 import { linkedFakeHost, type FakeHostTool } from "../src/testing/host.js";
 
 /*
- * @ryanhelms/mcp-kit/view, run in jsdom against the testing
+ * @helms-ai/mcp-kit/view, run in jsdom against the testing
  * fake host (an ext-apps AppBridge with no MCP client, every handler wired by
  * hand, as a real host's app frame would be).
  */
@@ -213,7 +213,7 @@ describe("connectView: host theming onto the kit's tokens", () => {
   });
 
   it("names the one token stylesheet: the kit's own tokens.css", () => {
-    expect(TOKEN_STYLESHEETS).toEqual(["@ryanhelms/mcp-kit/view/tokens.css"]);
+    expect(TOKEN_STYLESHEETS).toEqual(["@helms-ai/mcp-kit/view/tokens.css"]);
   });
 });
 

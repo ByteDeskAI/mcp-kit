@@ -1,5 +1,5 @@
 /**
- * `@ryanhelms/mcp-kit/view`: the browser half of an MCP App, for the HTML a
+ * `@helms-ai/mcp-kit/view`: the browser half of an MCP App, for the HTML a
  * kit server serves at its `ui://` resource.
  *
  * Browser-safe: nothing here imports a Node built-in. It is not zod-free.
@@ -12,7 +12,7 @@
  *
  * What it adds to `App`:
  * - stores for the tool result and the host context, for any UI library
- *   (React hooks over them live in `@ryanhelms/mcp-kit/view/react`), with the
+ *   (React hooks over them live in `@helms-ai/mcp-kit/view/react`), with the
  *   tool call's phase: waiting, pending, ready or failed;
  * - static skeleton shapes and a determinate progress bar (`./loading.ts`,
  *   drawn with the kit's own tokens), and a progressive read that
@@ -83,7 +83,7 @@ export type { McpUiHostContext, McpUiTheme } from "@modelcontextprotocol/ext-app
  * token falls back through it, so a host's look applies even before
  * `applyHostTheme` runs.
  */
-export const TOKEN_STYLESHEETS = ["@ryanhelms/mcp-kit/view/tokens.css"] as const;
+export const TOKEN_STYLESHEETS = ["@helms-ai/mcp-kit/view/tokens.css"] as const;
 
 /** What a held write shows once the host has held it longer than the view waits. */
 export const WAITING_FOR_CONFIRMATION = "Waiting for your confirmation in the chat.";

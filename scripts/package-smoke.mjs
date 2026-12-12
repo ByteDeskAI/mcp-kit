@@ -42,7 +42,7 @@ try {
   );
   run(["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-exact", dependency]);
   const installed = JSON.parse(
-    readFileSync(join(temp, "node_modules/@ryanhelms/mcp-kit/package.json"), "utf8"),
+    readFileSync(join(temp, "node_modules/@helms-ai/mcp-kit/package.json"), "utf8"),
   );
   if (installed.version !== expected) throw new Error("Installed version mismatch");
   const smoke = `
@@ -51,7 +51,7 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = realpathSync(process.cwd()) + '/node_modules/';
 for (const subpath of ${JSON.stringify(Object.keys(manifest.exports))}) {
-  const name = '@ryanhelms/mcp-kit' + (subpath === '.' ? '' : subpath.slice(1));
+  const name = '@helms-ai/mcp-kit' + (subpath === '.' ? '' : subpath.slice(1));
   const file = realpathSync(fileURLToPath(import.meta.resolve(name)));
   assert(file.startsWith(root));
   // A stylesheet export (./view/tokens.css) is for a view's bundler, not for
@@ -60,13 +60,13 @@ for (const subpath of ${JSON.stringify(Object.keys(manifest.exports))}) {
   await import(name);
 }
 // apps/contract is what a host takes; check it is the contract it names.
-const contract = await import('@ryanhelms/mcp-kit/apps/contract');
+const contract = await import('@helms-ai/mcp-kit/apps/contract');
 assert.equal(contract.CALLING_VIEW_ARG_META_KEY, 'ai.helms/callingViewArg');
-const { tokenSourceForRequest, RequestTokenSource } = await import('@ryanhelms/mcp-kit/auth');
-const { ConnectionExecutionContext } = await import('@ryanhelms/mcp-kit/contracts');
-const { executeConnectionRequest, collectPages } = await import('@ryanhelms/mcp-kit/client');
-const { applyBudget, listEnvelope } = await import('@ryanhelms/mcp-kit/compaction');
-const { collectArgs } = await import('@ryanhelms/mcp-kit/catalog');
+const { tokenSourceForRequest, RequestTokenSource } = await import('@helms-ai/mcp-kit/auth');
+const { ConnectionExecutionContext } = await import('@helms-ai/mcp-kit/contracts');
+const { executeConnectionRequest, collectPages } = await import('@helms-ai/mcp-kit/client');
+const { applyBudget, listEnvelope } = await import('@helms-ai/mcp-kit/compaction');
+const { collectArgs } = await import('@helms-ai/mcp-kit/catalog');
 const protectedKeys = new Set(['project_id']);
 assert.deepEqual(collectArgs({project_id:'1'}, {project_id:'2'}), {project_id:'2'});
 assert.throws(() => collectArgs({project_id:'1'}, {project_id:'2'}, protectedKeys), /protected context/);
@@ -80,15 +80,15 @@ const pages = await collectPages(async () => ({items:[1],state:'complete'}), {ma
 assert.equal(pages.completeness.state, 'complete');
 assert.equal(applyBudget(listEnvelope([1])).count, 1);
 // The in-process limiter and the non-expiring grant sentinel.
-const { createTokenBucketLimiter } = await import('@ryanhelms/mcp-kit/client');
-const { NON_EXPIRING_AT, grantExpiresAt } = await import('@ryanhelms/mcp-kit/auth');
+const { createTokenBucketLimiter } = await import('@helms-ai/mcp-kit/client');
+const { NON_EXPIRING_AT, grantExpiresAt } = await import('@helms-ai/mcp-kit/auth');
 const limiter = createTokenBucketLimiter({ratePerSecond:3,burst:1,maxWaitMs:0});
 const scope = [{kind:'account',key:'conn'}];
 assert.equal(await limiter.beforeAttempt({attempt:0,scopes:scope,signal:new AbortController().signal}), true);
 assert.equal(await limiter.beforeAttempt({attempt:0,scopes:scope,signal:new AbortController().signal}), false);
 assert.equal(grantExpiresAt(undefined), NON_EXPIRING_AT);
 // The loader runs from the installed package, on env alone.
-const { loadServiceConfig, defineSettings } = await import('@ryanhelms/mcp-kit/config');
+const { loadServiceConfig, defineSettings } = await import('@helms-ai/mcp-kit/config');
 const cfg = await loadServiceConfig({ service: 'smoke', env: {}, manifest: defineSettings([{ name: 'SMOKE_X', type: 'string', default: 'd', required: false, secret: false }]) });
 assert.equal(cfg.source, 'env');
 assert.equal(cfg.values.SMOKE_X, 'd');
@@ -123,13 +123,13 @@ console.log('Installed package exports and legacy/new execution smoke passed');
   writeFileSync(
     join(temp, "consumer.ts"),
     `
-import type { TokenSource } from '@ryanhelms/mcp-kit/auth';
-import type { ExecuteHooks, CatalogOp } from '@ryanhelms/mcp-kit/catalog';
-import type { VendorProfile, KitToolContext, RegisteredTool } from '@ryanhelms/mcp-kit/primitives';
-import type { LearningConfig } from '@ryanhelms/mcp-kit/learning';
-import type { ConnectionRequestOptions, ResultPage, PageBudget } from '@ryanhelms/mcp-kit/client';
+import type { TokenSource } from '@helms-ai/mcp-kit/auth';
+import type { ExecuteHooks, CatalogOp } from '@helms-ai/mcp-kit/catalog';
+import type { VendorProfile, KitToolContext, RegisteredTool } from '@helms-ai/mcp-kit/primitives';
+import type { LearningConfig } from '@helms-ai/mcp-kit/learning';
+import type { ConnectionRequestOptions, ResultPage, PageBudget } from '@helms-ai/mcp-kit/client';
 export type ConsumerSurface = [TokenSource, ExecuteHooks, CatalogOp, VendorProfile<KitToolContext>, RegisteredTool, LearningConfig, ConnectionRequestOptions, ResultPage<unknown>, PageBudget];
-import { requestOAuthToken, type OAuthGrantResponse, type OAuthTokenResponse } from '@ryanhelms/mcp-kit/auth';
+import { requestOAuthToken, type OAuthGrantResponse, type OAuthTokenResponse } from '@helms-ai/mcp-kit/auth';
 export const formGrant: () => Promise<number> = async () => (await requestOAuthToken('https://x.invalid', {}, 'id', 's')).expires_in;
 export const jsonGrant: () => Promise<OAuthGrantResponse> = () => requestOAuthToken('https://x.invalid', {}, 'id', 's', undefined, undefined, {body:'json'});
 export type LegacyGrant = OAuthTokenResponse;

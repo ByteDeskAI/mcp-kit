@@ -1,5 +1,5 @@
 /**
- * @ryanhelms/mcp-kit/apps/contract — the MCP Apps shapes shared by a server, its
+ * @helms-ai/mcp-kit/apps/contract — the MCP Apps shapes shared by a server, its
  * views and the host that draws them.
  *
  * Types and JSON Schema only, and it imports nothing: a host may keep one
@@ -126,7 +126,7 @@ export const MCP_APPS_ACTIVITY_CONTENT_SCHEMA = {
 
 /**
  * The view invariants. Each has one implementation, in
- * `@ryanhelms/mcp-kit/apps` `checkViewInvariants`, which a server runs at
+ * `@helms-ai/mcp-kit/apps` `checkViewInvariants`, which a server runs at
  * startup and the marketplace's `lint_app` bundles.
  *
  * - `prefix`: every tool name carries the server's prefix.
@@ -152,7 +152,7 @@ export const MCP_APPS_ACTIVITY_CONTENT_SCHEMA = {
  * - `pending-skeleton`: a view with its input and no result draws
  *   a skeleton, hidden from assistive technology, under a "loading"
  *   announcement. It needs a rendered view, so it is checked by
- *   `@ryanhelms/mcp-kit/testing/host` `checkPendingSkeleton` in the view's
+ *   `@helms-ai/mcp-kit/testing/host` `checkPendingSkeleton` in the view's
  *   own tests, while the fake host holds the result.
  */
 export const VIEW_INVARIANT_RULES = [
@@ -339,8 +339,8 @@ export type McpUiStyleVariable = (typeof MCP_UI_STYLE_VARIABLES)[number];
 
 /**
  * The adapter between the MCP Apps host style variables and the kit's token
- * custom properties (`@ryanhelms/mcp-kit/view/tokens.css`). Inside a view,
- * `@ryanhelms/mcp-kit/view` writes each host value onto the tokens named here,
+ * custom properties (`@helms-ai/mcp-kit/view/tokens.css`). Inside a view,
+ * `@helms-ai/mcp-kit/view` writes each host value onto the tokens named here,
  * so components drawn with the tokens take the host's look. A host can read
  * the same table the other way round to build its host context, so one table
  * serves both directions. Spacing is left out on purpose, as in the spec.
@@ -387,7 +387,7 @@ export type HostStyleVariable = keyof typeof HOST_STYLE_TOKEN_MAP;
 
 /**
  * The token custom properties the kit's loading atoms (the
- * skeleton shapes and the progress bar in `@ryanhelms/mcp-kit/view`) are
+ * skeleton shapes and the progress bar in `@helms-ai/mcp-kit/view`) are
  * drawn with. Each is used with a fallback, so a view that has not
  * loaded the tokens still shows a skeleton. A view template's token check
  * reads this list, so a token rename fails there rather than turning a

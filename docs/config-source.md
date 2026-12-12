@@ -6,13 +6,13 @@ keys in Terraform, whoever moves a service onto the loader, and whoever runs
 that service on a laptop. Read it before you start; you should not need the
 loader's code.
 
-**What it exports.** `@ryanhelms/mcp-kit/config` exports mode detection, the
+**What it exports.** `@helms-ai/mcp-kit/config` exports mode detection, the
 manifest and its validation, the naming helpers, the bootstrap variables, the
 Redis record and the error taxonomy; the App Configuration read, developer
 labels, Key Vault references and the credentials
 ([Reading the store](#reading-the-store)); and `loadServiceConfig()` with the
 Redis copy and the fallback chain, the health fields and the `mcp-kit-config`
-CLI. The machine-secret reader is in `@ryanhelms/mcp-kit/dev`. A server adopts
+CLI. The machine-secret reader is in `@helms-ai/mcp-kit/dev`. A server adopts
 the loader by calling `loadServiceConfig()`; nothing changes for a server that
 does not.
 
@@ -20,7 +20,7 @@ does not.
 
 ```ts
 import { Redis } from "ioredis"; // the server's own dependency, not the kit's
-import { connectConfigRedis, loadServiceConfig } from "@ryanhelms/mcp-kit/config";
+import { connectConfigRedis, loadServiceConfig } from "@helms-ai/mcp-kit/config";
 import { settings } from "./settings.js";
 
 const config = await loadServiceConfig({
@@ -44,7 +44,7 @@ in code and never appear in a manifest or in the store.
 ## Declare a manifest
 
 ```ts
-import { defineSettings } from "@ryanhelms/mcp-kit/config";
+import { defineSettings } from "@helms-ai/mcp-kit/config";
 
 export const settings = defineSettings([
   {
@@ -130,7 +130,7 @@ whose manifest default applies is created with an empty value.
 value is empty and means "register nothing". It is a `url` with no default
 that is not required, so a blank value gives no value at all.
 
-`serverEnvNames(prefix)` (in `@ryanhelms/mcp-kit/util`) lists the ten
+`serverEnvNames(prefix)` (in `@helms-ai/mcp-kit/util`) lists the ten
 variables `loadServerEnv` reads, so a server's manifest test can check it
 covers them: `TRANSPORT`, `HTTP_AUTH`, `HTTP_PORT`, `LOG_LEVEL`,
 `ENABLE_WRITES`, `ENABLE_SAMPLING`, `COMPILED_DIR`, `INTENT_LOG`,
@@ -579,7 +579,7 @@ Exit 2 is a usage error or a store that could not be read. The developer is
 the `oid` of `AZURE_APPCONFIG_ACCESS_TOKEN`; the CLI never takes a label as an
 argument, so it can only write yours.
 
-## Machine-local secrets: `@ryanhelms/mcp-kit/dev`
+## Machine-local secrets: `@helms-ai/mcp-kit/dev`
 
 `machineSecret(name)`, `setMachineSecret(name, value)` and
 `deleteMachineSecret(name)` read and write this machine's secret store, with

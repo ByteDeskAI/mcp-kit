@@ -1,6 +1,6 @@
 # mcp-kit
 
-`@ryanhelms/mcp-kit` is a TypeScript kit for building
+`@helms-ai/mcp-kit` is a TypeScript kit for building
 [Model Context Protocol](https://modelcontextprotocol.io) servers and
 MCP Apps views. It holds the parts every vendor MCP server needs, so each
 server keeps only its vendor-specific code and a fix lands once.
@@ -38,7 +38,7 @@ to reject scope overrides consistently across catalog calls, compiled shortcuts
 and generated view tools before they reach the vendor.
 
 [Where a service's configuration comes from](docs/config-source.md) is the
-contract for the configuration loader: `@ryanhelms/mcp-kit/config`
+contract for the configuration loader: `@helms-ai/mcp-kit/config`
 exports mode detection (`detectMode`), the settings manifest
 (`defineSettings`, `validateSettings`), the naming helpers, the bootstrap
 variables, the Redis last-good record, the App Configuration read and
@@ -50,8 +50,14 @@ that declares `returnsRecord`.
 
 ## Install
 
+Starting with 0.2.0, the package uses the Helms AI namespace on GitHub Packages.
+Existing installs of `@ryanhelms/mcp-kit` continue to use their pinned versions.
+See the [migration guide](docs/migrations/0.2.0.md) for an alias that keeps
+old imports working. Configure `@helms-ai:registry=https://npm.pkg.github.com`
+in the consumer’s `.npmrc` and authenticate before installing.
+
 ```bash
-npm install @ryanhelms/mcp-kit @modelcontextprotocol/sdk zod
+npm install @helms-ai/mcp-kit @modelcontextprotocol/sdk zod
 ```
 
 `@modelcontextprotocol/sdk` (1.30 or later) and `zod` (3.25 or later, or 4)
@@ -63,9 +69,9 @@ Build the process-wide pieces once, at startup, and keep `buildServer` to
 per-request identity only:
 
 ```ts
-import { tokenSourceForRequest } from "@ryanhelms/mcp-kit/auth";
-import { createPrimitives, createToolTable } from "@ryanhelms/mcp-kit/primitives";
-import { requireEnv, runHttp } from "@ryanhelms/mcp-kit/transport";
+import { tokenSourceForRequest } from "@helms-ai/mcp-kit/auth";
+import { createPrimitives, createToolTable } from "@helms-ai/mcp-kit/primitives";
+import { requireEnv, runHttp } from "@helms-ai/mcp-kit/transport";
 
 const profile = vendorProfile();
 const table = createToolTable({
@@ -107,8 +113,8 @@ plumbing, write audit or test helpers. Each piece below replaces a file a
 server would otherwise carry; a server can adopt them one at a time.
 
 ```ts
-import { createKitServer } from "@ryanhelms/mcp-kit/server";
-import { loadServerEnv } from "@ryanhelms/mcp-kit/util";
+import { createKitServer } from "@helms-ai/mcp-kit/server";
+import { loadServerEnv } from "@helms-ai/mcp-kit/util";
 
 const env = {
   ...loadServerEnv({ prefix: "ACME_MCP", toolPrefix: "acme", appDirName: ".acme-mcp" }),
@@ -167,7 +173,7 @@ import {
   createSiteContext,
   linkHeaderPaginator,
   tokenPaginator,
-} from "@ryanhelms/mcp-kit/catalog";
+} from "@helms-ai/mcp-kit/catalog";
 
 const site = createSiteContext({
   pathParam: "cloudId", // fills {cloudId}; callers choose with `site`
@@ -290,7 +296,7 @@ still considers GETs only, because an inferred call carries `args` and no body.
 
 ## Paging shapes the catalog and compaction understand
 
-Give a list op the paging params its vendor uses, from `@ryanhelms/mcp-kit/catalog`.
+Give a list op the paging params its vendor uses, from `@helms-ai/mcp-kit/catalog`.
 `compactUnknown` reads the matching response shape into the envelope's `nextCursor`.
 
 | Vendor pages by        | Params helper                                         | Response shape                       | `nextCursor`                                          |
@@ -313,15 +319,15 @@ A view is an MCP App: a model tool whose result a host draws as HTML in a
 sandboxed frame. The kit gives a server views without copying any of the
 plumbing, and checks them the same way every time.
 
-| Subpath                              | Runs in               | What it gives you                                                                        |
-| ------------------------------------ | --------------------- | ---------------------------------------------------------------------------------------- |
-| `@ryanhelms/mcp-kit/apps`            | the server            | `defineView`, `registerViews`, `checkViewInvariants`, the budgets                        |
-| `@ryanhelms/mcp-kit/view`            | the view (browser)    | `connectView`, host theming, paging, loading states, `askAbout`, held writes             |
-| `@ryanhelms/mcp-kit/view/react`      | the view              | `ViewProvider`, hooks, `ViewSkeleton` and `ViewProgress`; the view installs `react`      |
-| `@ryanhelms/mcp-kit/view/tokens.css` | the view              | the kit's design tokens, both themes, mapped from the host's style variables             |
-| `@ryanhelms/mcp-kit/testing`         | server tests          | `callView`, `readViewResource`                                                           |
-| `@ryanhelms/mcp-kit/testing/host`    | view tests, dev pages | a fake host on ext-apps' `AppBridge`, and `checkPendingSkeleton`                         |
-| `@ryanhelms/mcp-kit/apps/contract`   | anywhere              | types and JSON Schema for the activity content and the invariant result; imports nothing |
+| Subpath                             | Runs in               | What it gives you                                                                        |
+| ----------------------------------- | --------------------- | ---------------------------------------------------------------------------------------- |
+| `@helms-ai/mcp-kit/apps`            | the server            | `defineView`, `registerViews`, `checkViewInvariants`, the budgets                        |
+| `@helms-ai/mcp-kit/view`            | the view (browser)    | `connectView`, host theming, paging, loading states, `askAbout`, held writes             |
+| `@helms-ai/mcp-kit/view/react`      | the view              | `ViewProvider`, hooks, `ViewSkeleton` and `ViewProgress`; the view installs `react`      |
+| `@helms-ai/mcp-kit/view/tokens.css` | the view              | the kit's design tokens, both themes, mapped from the host's style variables             |
+| `@helms-ai/mcp-kit/testing`         | server tests          | `callView`, `readViewResource`                                                           |
+| `@helms-ai/mcp-kit/testing/host`    | view tests, dev pages | a fake host on ext-apps' `AppBridge`, and `checkPendingSkeleton`                         |
+| `@helms-ai/mcp-kit/apps/contract`   | anywhere              | types and JSON Schema for the activity content and the invariant result; imports nothing |
 
 A host takes the MCP Apps types from
 `/apps/contract`. That module imports nothing, so a host gets no zod and no
@@ -335,7 +341,7 @@ newest release that runs on SDK 1.x; ext-apps 2.x needs SDK 2.
 ### Register a view on any server
 
 ```ts
-import { defineView, prepareViews, registerViews } from "@ryanhelms/mcp-kit/apps";
+import { defineView, prepareViews, registerViews } from "@helms-ai/mcp-kit/apps";
 
 const board = defineView<Ctx>({
   name: "procore_issue_board",
@@ -469,8 +475,8 @@ script in one view can name another view and reach that view's endpoints.
 ### The view side
 
 ```ts
-import { connectView } from "@ryanhelms/mcp-kit/view";
-import "@ryanhelms/mcp-kit/view/tokens.css";
+import { connectView } from "@helms-ai/mcp-kit/view";
+import "@helms-ai/mcp-kit/view/tokens.css";
 
 const view = connectView({
   name: "issue-board",
@@ -539,7 +545,7 @@ const view = connectView({
 ### Testing
 
 ```ts
-import { callView, readViewResource } from "@ryanhelms/mcp-kit/testing";
+import { callView, readViewResource } from "@helms-ai/mcp-kit/testing";
 
 const call = await callView(server, "procore_issue_board", { project_id: "p1" });
 await readViewResource(server, "ui://procore/issue_board/v1"); // minimal CSP unless allowDomains says otherwise
@@ -548,7 +554,7 @@ await readViewResource(server, "ui://procore/issue_board/v1"); // minimal CSP un
 `callView` checks what a host would see: a view tool, no error, a summary
 within the model budget, and data that matches the listed `outputSchema` and
 fits the UI budget. For view tests, `linkedFakeHost()` from
-`@ryanhelms/mcp-kit/testing/host` gives a host on `AppBridge` with no client
+`@helms-ai/mcp-kit/testing/host` gives a host on `AppBridge` with no client
 that refuses what a host must refuse: a tool without `"app"` in its
 visibility, a write that does not list `"app"` itself, and a style variable
 outside the spec. Pass `callingView`, the view's model tool name, and it sets
@@ -597,7 +603,7 @@ has the details.
 
 ## Upgrading a server across kit versions
 
-Read [docs/migrations/](docs/migrations/README.md): one note per release, from 0.1.0, saying what a server must change and how to find out whether it is affected. The package ships the notes, so a server reads them from `node_modules/@ryanhelms/mcp-kit/docs/migrations/`. A change marked as breaking cannot merge without its note.
+Read [docs/migrations/](docs/migrations/README.md): one note per release, from 0.1.0, saying what a server must change and how to find out whether it is affected. The package ships the notes, so a server reads them from `node_modules/@helms-ai/mcp-kit/docs/migrations/`. A change marked as breaking cannot merge without its note.
 
 ## License
 

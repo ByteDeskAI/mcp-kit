@@ -1,6 +1,6 @@
 {
-  // The browser half of the kit: @ryanhelms/mcp-kit/view, the fake host at
-  // @ryanhelms/mcp-kit/testing/host, and their tests.
+  // The browser half of the kit: @helms-ai/mcp-kit/view, the fake host at
+  // @helms-ai/mcp-kit/testing/host, and their tests.
   //
   // DOM types on and Node types off, so a Node global used in browser code
   // fails the typecheck rather than the person's browser. Bundler resolution,

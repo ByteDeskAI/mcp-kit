@@ -1,14 +1,14 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { connectView, type ConnectedView } from "@ryanhelms/mcp-kit/view";
-import { ViewProvider } from "@ryanhelms/mcp-kit/view/react";
+import { connectView, type ConnectedView } from "@helms-ai/mcp-kit/view";
+import { ViewProvider } from "@helms-ai/mcp-kit/view/react";
 import {
   checkPendingSkeleton,
   linkedFakeHost,
   type FakeHost,
   type FakeToolHandler,
-} from "@ryanhelms/mcp-kit/testing/host";
+} from "@helms-ai/mcp-kit/testing/host";
 import { FIRST_PAGE, TOOLS, boardResult, viewFetch } from "../../../dev/sample";
 import { VIEW } from "../../view.config";
 import { IssueBoardPage } from "./IssueBoardPage";

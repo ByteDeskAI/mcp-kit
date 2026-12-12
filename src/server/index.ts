@@ -1,5 +1,5 @@
 /**
- * `@ryanhelms/mcp-kit/server`: the generic server bootstrap.
+ * `@helms-ai/mcp-kit/server`: the generic server bootstrap.
  *
  * Every server's index.ts and server.ts wired the same pieces by hand: the
  * operator credential built once per process, a tool context per request, a

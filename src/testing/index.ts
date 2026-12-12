@@ -1,7 +1,7 @@
 /**
- * `@ryanhelms/mcp-kit/testing`: assertions for a server's own view tests.
+ * `@helms-ai/mcp-kit/testing`: assertions for a server's own view tests.
  * The fake host for view tests is a separate, browser-safe subpath,
- * `@ryanhelms/mcp-kit/testing/host`, so a dev page can load it without
+ * `@helms-ai/mcp-kit/testing/host`, so a dev page can load it without
  * pulling in the MCP client and ajv.
  *
  * Framework-neutral: each assertion throws a `ViewAssertionError` listing

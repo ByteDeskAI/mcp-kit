@@ -12,7 +12,7 @@ import { HOST_STYLE_TOKEN_MAP, VIEW_LOADING_TOKENS } from "../src/apps/contract/
  * So the kit lists only peers every consumer needs. What a view needs
  * (`react`, `react-dom`) the view project installs itself, as
  * templates/view/package.json does. The view's tokens ship inside the kit
- * (`@ryanhelms/mcp-kit/view/tokens.css`), so they need no package at all.
+ * (`@helms-ai/mcp-kit/view/tokens.css`), so they need no package at all.
  */
 
 const root = join(import.meta.dirname, "..");
@@ -36,7 +36,7 @@ describe("package.json peers", () => {
 
 /*
  * Servers read the migration notes from
- * node_modules/@ryanhelms/mcp-kit/docs/migrations/.
+ * node_modules/@helms-ai/mcp-kit/docs/migrations/.
  */
 describe("package.json files", () => {
   it("ships the migration notes", () => {
@@ -68,6 +68,27 @@ describe("view/tokens.css", () => {
     // A token reads its host variable, never the other way round.
     for (const host of Object.keys(HOST_STYLE_TOKEN_MAP).filter((h) => !tokens.has(h))) {
       expect(css, host).not.toMatch(new RegExp(`^\\s*${host}\\s*:`, "m"));
+    }
+  });
+});
+
+describe("GitHub Packages release identity", () => {
+  it("keeps the package, release automation and publishing workflows in the same organization", () => {
+    expect(pkg).toMatchObject({
+      name: "@helms-ai/mcp-kit",
+      repository: { url: "git+https://github.com/Helms-AI/mcp-kit.git" },
+      publishConfig: { registry: "https://npm.pkg.github.com" },
+    });
+    expect(readFileSync(join(root, "release-please-config.json"), "utf8")).toContain(
+      '"package-name": "@helms-ai/mcp-kit"',
+    );
+    for (const workflow of ["publish.yml", "release-please.yml"]) {
+      const source = readFileSync(join(root, ".github/workflows", workflow), "utf8");
+      expect(source).toContain('scope: "@helms-ai"');
+      expect(source).toContain("github.repository == 'Helms-AI/mcp-kit'");
+      expect(source).toContain("github.ref == 'refs/heads/main'");
+      expect(source).toContain("packages: write");
+      expect(source).toContain("NODE_AUTH_TOKEN: ${{ github.token }}");
     }
   });
 });

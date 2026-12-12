@@ -1,7 +1,7 @@
 # Coverage, origin freshness and admission budgets
 
 The kit provides mechanisms for host orchestration, not another cache-policy or
-account-selection engine. Import the helpers from `@ryanhelms/mcp-kit/client`.
+account-selection engine. Import the helpers from `@helms-ai/mcp-kit/client`.
 
 `collectPages(fetchPage, budget)` requires explicit adapter page state (`complete`,
 `more`, `truncated`), a caller signal, a whole-pagination deadline, maximum pages
@@ -50,7 +50,7 @@ about 3 requests per second per connection). It paces requests before they are
 sent, which is cheaper than learning the limit from a 429.
 
 ```ts
-import { createTokenBucketLimiter, fetchWithPolicy } from "@ryanhelms/mcp-kit/client";
+import { createTokenBucketLimiter, fetchWithPolicy } from "@helms-ai/mcp-kit/client";
 
 // One per process, created at startup, never per request.
 const limiter = createTokenBucketLimiter({ ratePerSecond: 3, burst: 3, maxWaitMs: 10_000 });

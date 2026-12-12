@@ -86,7 +86,7 @@ break a copy a host has cached, raise `major` in `defineView`: the URI becomes
 - **Tokens** (`scripts/check-tokens.mjs`, run by `npm test`). Every token the
   kit's host theming writes, and every token its loading skeleton and progress
   bar are drawn with, must be defined by the kit's
-  `@ryanhelms/mcp-kit/view/tokens.css`, which must also have a dark theme.
+  `@helms-ai/mcp-kit/view/tokens.css`, which must also have a dark theme.
 - **Tests** (`npm test`). One test per component, and a page test that runs the
   page against the kit's fake host: the skeleton while the host holds the
   result (with the kit's `checkPendingSkeleton`), reading every page with real
@@ -139,7 +139,7 @@ The kit's design rules ban looping animation, so the view never spins or shimmer
   and draws a bar only when the vendor gives a total.
 - A failed page says so, keeps the rows read and offers Try again.
 
-`ViewSkeleton` and `ViewProgress` come from `@ryanhelms/mcp-kit/view/react`.
+`ViewSkeleton` and `ViewProgress` come from `@helms-ai/mcp-kit/view/react`.
 Do not use a skeleton that sweeps. Choose a skeleton shape
 (`table`, `board`, `calendar`, `cards`, `detail`) that matches your view.
 
